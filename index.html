@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dam Nhat Thong, fullstack developer</title>
+    <meta name="description" content="Fullstack developer in Ho Chi Minh City. Web apps with TypeScript, React, Next.js, Vue and NestJS, and open source contributions." />
+    <meta name="theme-color" content="#0c1a15" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thongdn34.github.io/" />
+    <meta property="og:title" content="Dam Nhat Thong, fullstack developer" />
+    <meta property="og:description" content="Selected work, open source pull requests and a plant grown from my public repositories." />
+    <meta property="og:image" content="https://thongdn34.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://thongdn34.github.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <symbol id="leaf" viewBox="0 0 24 24">
+        <path d="M21 3C11 3 4 8 4 15c0 1.6.4 3 1 4L3 21l1 1 2.200-2C7.400 20.700 9 21 10.500 21 18 21 21 13 21 3Z" fill="currentColor" />
+        <path d="M5.500 19.500C9 14 12.500 11 17 8" fill="none" stroke="var(--night)" stroke-width="1.300" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <header class="topbar">
+      <nav class="glass bar" aria-label="Sections">
+        <a class="brand" href="#top"><svg width="20" height="20" aria-hidden="true"><use href="#leaf" /></svg>Thong</a>
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#open-source">Open source</a></li>
+          <li><a href="#activity">Activity</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a class="button small" href="https://github.com/thongdn34">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main" class="board">
+      <span id="top"></span>
+
+      <section class="tile identity" aria-labelledby="name">
+        <img src="/avatar.jpg" width="96" height="96" alt="Portrait of Dam Nhat Thong" />
+        <h1 id="name">Dam Nhat Thong</h1>
+        <p class="lead">Fullstack developer in Ho Chi Minh City. I build web apps end to end with TypeScript, React, Vue and Node.js.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">See my work</a>
+          <a class="button" href="https://github.com/thongdn34">GitHub profile</a>
+        </div>
+      </section>
+
+      <dl class="stats">
+        <div class="tile stat"><dt>Public repositories</dt><dd id="stat-repos">–</dd></div>
+        <div class="tile stat"><dt>Contributions, past year</dt><dd id="stat-contributions">–</dd></div>
+        <div class="tile stat"><dt>Pull requests merged elsewhere</dt><dd id="stat-merged">–</dd></div>
+        <div class="tile stat"><dt>On GitHub since</dt><dd id="stat-since">–</dd></div>
+      </dl>
+
+      <section class="tile plant" aria-labelledby="plant-title">
+        <header class="tile-head">
+          <div>
+            <h2 id="plant-title">Grown from my GitHub</h2>
+            <p class="hint">Each leaf is a public repository, newer ones higher up. Longer-lived work grows a bigger leaf. Flowers are merged pull requests and buds are in review.</p>
+          </div>
+          <button type="button" class="button small" id="plant-toggle" aria-pressed="false">Show as list</button>
+        </header>
+
+        <div class="plant-stage">
+          <div id="plant-canvas" class="plant-canvas" role="img" aria-label="3D plant of public repositories. Use “Show as list” for a text version."></div>
+          <div id="plant-tip" class="tip plant-tip" hidden></div>
+          <ul id="plant-list" class="plant-list" hidden></ul>
+          <p id="plant-status" class="plant-status">Growing…</p>
+        </div>
+
+        <div class="plant-controls">
+          <div class="chips" id="legend" role="group" aria-label="Highlight a language"></div>
+          <div class="grow">
+            <button type="button" class="button small" id="replay">Regrow</button>
+            <label for="year">Grown to</label>
+            <input type="range" id="year" min="0" max="1000" value="1000" />
+            <output id="year-out" for="year"></output>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <div class="work-grid">
+          <article class="tile project wide" data-stack="typescript python docker">
+            <h3><svg class="mark ts" width="22" height="22" aria-hidden="true"><use href="#leaf" /></svg>Lavita Garden Open 2026</h3>
+            <p>A tournament site where players register and follow brackets, schedules and rankings. Organisers run results from an admin panel.</p>
+            <ul class="tags"><li>TypeScript</li><li>Python</li><li>SQLite</li><li>Docker</li></ul>
+            <p class="links">
+              <a class="button small primary" href="https://lavita-garden-open-2026.vercel.app">Open site</a>
+              <a class="button small" href="https://github.com/thongdn34/LG-Open2026">Read code</a>
+            </p>
+          </article>
+
+          <article class="tile project" data-stack="typescript react nextjs firebase">
+            <h3><svg class="mark ts" width="22" height="22" aria-hidden="true"><use href="#leaf" /></svg>Guess the Word</h3>
+            <p>A real-time Vietnamese word game for up to 6 players in a room.</p>
+            <ul class="tags"><li>Next.js</li><li>Firebase</li><li>OpenAI</li></ul>
+            <p class="links">
+              <a class="button small primary" href="https://guess-the-word-name.vercel.app">Play it</a>
+              <a class="button small" href="https://github.com/thongdn34/guess-the-word-name">Read code</a>
+            </p>
+          </article>
+
+          <article class="tile project" data-stack="typescript react nestjs node postgresql docker">
+            <h3><svg class="mark ts" width="22" height="22" aria-hidden="true"><use href="#leaf" /></svg>Service Scheduler</h3>
+            <p>Service booking with a REST API, end-to-end tests and CI.</p>
+            <ul class="tags"><li>React</li><li>NestJS</li><li>PostgreSQL</li><li>Playwright</li></ul>
+            <p class="links">
+              <a class="button small" href="https://github.com/thongdn34/keyloop-coding-challenge">Read code</a>
+            </p>
+          </article>
+
+          <article class="tile project wide" data-stack="react firebase">
+            <h3><svg class="mark js" width="22" height="22" aria-hidden="true"><use href="#leaf" /></svg>House Keeper</h3>
+            <p>A dashboard for managing room rentals, with charts over the data kept in Firebase.</p>
+            <ul class="tags"><li>React</li><li>Vite</li><li>Firebase</li><li>Recharts</li></ul>
+            <p class="links">
+              <a class="button small" href="https://github.com/thongdn34/house-keeper-ht">Read code</a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="open-source" class="tile oss" aria-labelledby="oss-title">
+        <h2 id="oss-title">Open source</h2>
+        <ul id="pr-list" class="pr-list">
+          <li><a href="https://github.com/pulls?q=is%3Apr+author%3Athongdn34">See my pull requests on GitHub</a></li>
+        </ul>
+      </section>
+
+      <section class="tile stack" aria-labelledby="stack-title">
+        <h2 id="stack-title">Stack</h2>
+        <p class="hint">Pick a tool to see where I used it.</p>
+        <div class="chips" id="stack">
+          <button type="button" data-tool="typescript">TypeScript</button>
+          <button type="button" data-tool="react">React</button>
+          <button type="button" data-tool="nextjs">Next.js</button>
+          <button type="button" data-tool="vue">Vue 3</button>
+          <button type="button" data-tool="nestjs">NestJS</button>
+          <button type="button" data-tool="node">Node.js</button>
+          <button type="button" data-tool="python">Python</button>
+          <button type="button" data-tool="postgresql">PostgreSQL</button>
+          <button type="button" data-tool="prisma">Prisma</button>
+          <button type="button" data-tool="firebase">Firebase</button>
+          <button type="button" data-tool="docker">Docker</button>
+        </div>
+        <p id="stack-note" class="stack-note" aria-live="polite"></p>
+      </section>
+
+      <section id="activity" class="tile activity" aria-labelledby="activity-title">
+        <header class="tile-head">
+          <h2 id="activity-title">Contributions in the past year</h2>
+          <p class="scale" aria-hidden="true">Less <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</p>
+        </header>
+        <div class="heat-scroll" id="heat-scroll" tabindex="0" role="region" aria-label="Daily contribution graph">
+          <div class="heat">
+            <div id="months" class="months" aria-hidden="true"></div>
+            <div id="days" class="days"></div>
+          </div>
+        </div>
+        <div id="heat-tip" class="tip" hidden></div>
+        <details>
+          <summary>Monthly totals</summary>
+          <ul id="month-totals" class="month-totals"></ul>
+        </details>
+      </section>
+
+      <section id="contact" class="tile contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Say hello</h2>
+          <p>The quickest way to reach me is through GitHub. Off the keyboard I am a Madridista.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/thongdn34">Visit my GitHub</a>
+          <button type="button" class="button" id="copy">Copy page link</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Built with Three.js and Vite. <span id="updated"></span></p>
+      <a href="https://github.com/thongdn34/thongdn34.github.io">Source of this page</a>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
