@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T15:00:16.367Z",
+        "reason": "agent triage: static scan cannot see src/style.css (imported by src/main.ts); rendered h1 57.6px vs body 16px, live URL scan reports 0 anti-patterns"
+      }
+    ]
+  }
+}
