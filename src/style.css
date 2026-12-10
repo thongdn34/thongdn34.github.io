@@ -132,6 +132,7 @@ a { color: var(--fern); text-underline-offset: 3px; }
 .dot { width: 9px; height: 9px; border-radius: 50% 0 50% 50%; background: var(--other); flex: none; }
 .ts { color: var(--ts); }
 .js { color: var(--js); }
+.other { color: var(--other); }
 .dot.ts { background: var(--ts); }
 .dot.js { background: var(--js); }
 .dot.vue { background: var(--vue); }
