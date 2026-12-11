@@ -2,6 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      // Each visit to the front page shows one of five designs, never the same one twice running.
+      // "/?design=bento" asks for a particular one.
+      (function () {
+        var designs = ['garden', 'swiss', 'sandbox', 'bento', 'spatial'];
+        var asked = new URLSearchParams(location.search).get('design');
+        var pick = asked;
+        var last;
+        try { last = localStorage.getItem('design'); } catch (e) {}
+        var chosen = designs.indexOf(pick) >= 0;
+        if (!chosen) asked = null;
+        // Coming back with the Back button keeps the design that was there.
+        var entry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (!chosen && entry && entry.type === 'back_forward' && designs.indexOf(last) >= 0) {
+          pick = last;
+          chosen = true;
+        }
+        if (!chosen) {
+          var others = designs.filter(function (d) { return d !== last; });
+          pick = others[Math.floor(Math.random() * others.length)];
+          // A reload starts at the top; Back after an in-page link still scrolls.
+          history.scrollRestoration = 'manual';
+          addEventListener('pageshow', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }); });
+          addEventListener('pagehide', function () { history.scrollRestoration = 'manual'; });
+        }
+        try { localStorage.setItem('design', pick); } catch (e) {}
+        if (pick !== 'garden') {
+          document.documentElement.style.visibility = 'hidden';
+          location.replace('/' + pick + '/' + (asked ? '' : '?random') + location.hash);
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Dam Nhat Thong, fullstack developer</title>
     <meta name="description" content="Fullstack developer in Ho Chi Minh City. Web apps with TypeScript, React, Next.js, Vue and NestJS, and open source contributions." />
@@ -9,7 +41,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://thongdn34.github.io/" />
     <meta property="og:title" content="Dam Nhat Thong, fullstack developer" />
-    <meta property="og:description" content="Selected work, open source pull requests and a plant grown from my public repositories." />
+    <meta property="og:description" content="Selected work, open source pull requests and my public GitHub activity." />
     <meta property="og:image" content="https://thongdn34.github.io/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://thongdn34.github.io/" />
@@ -186,6 +218,13 @@
     <footer class="foot">
       <p>Built with Three.js and Vite. <span id="updated"></span></p>
       <a href="https://github.com/thongdn34/thongdn34.github.io">Source of this page</a>
+      <p class="designs">Five designs, picked at random:
+        <a href="/?design=garden" aria-current="page">Garden</a>
+        <a href="/swiss/">Swiss</a>
+        <a href="/sandbox/">Sandbox</a>
+        <a href="/bento/">Bento</a>
+        <a href="/spatial/">Spatial</a>
+      </p>
     </footer>
 
     <script type="module" src="/src/main.ts"></script>

@@ -74,7 +74,6 @@ a { color: var(--fern); text-underline-offset: 3px; }
   background: var(--glass);
   border: 1px solid var(--edge);
   backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
   box-shadow: inset 0 1px 0 rgb(230 255 238 / 0.07);
 }
 
@@ -240,7 +239,7 @@ a { color: var(--fern); text-underline-offset: 3px; }
 .pr-list .state { font-size: 0.8rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
 .pr-list .state.merged { border-color: var(--lotus); }
 .pr-list .state.open { border-color: var(--pollen); }
-.pr-list .title { grid-column: 2 / 4; color: var(--sage); font-size: 0.9rem; line-height: 1.45; }
+.pr-list .title { grid-column: 2 / 4; min-width: 0; overflow-wrap: anywhere; color: var(--sage); font-size: 0.9rem; line-height: 1.45; }
 .stack-note { color: var(--sage); font-size: 0.9rem; min-height: 3em; margin-top: auto; }
 
 /* Activity */
@@ -270,7 +269,7 @@ a { color: var(--fern); text-underline-offset: 3px; }
 .contact { grid-column: 1 / 13; border-radius: var(--radius-leaf); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 2rem; }
 .contact h2 { font-size: 2.1rem; margin-bottom: 0.35rem; }
 .contact p { color: var(--sage); }
-.foot { max-width: 1272px; margin: 0 auto; padding: 1.5rem 16px 2.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; color: var(--sage); font-size: 0.85rem; }
+.foot { max-width: 1272px; margin: 0 auto; padding: 1.5rem 16px 2.5rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; color: var(--sage); font-size: 0.85rem; }
 
 @media (max-width: 980px) {
   .identity, .stats, .plant, .oss, .stack { grid-column: 1 / 13; grid-row: auto; }
@@ -299,3 +298,8 @@ a { color: var(--fern); text-underline-offset: 3px; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass, .tile { background: #13261f; }
 }
+
+/* Links to the other designs of this site. */
+.designs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; }
+.designs a { display: inline-block; padding-block: 0.5rem; }
+.designs a[aria-current] { text-decoration: none; font-weight: 700; }

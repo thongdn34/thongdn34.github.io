@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try { localStorage.setItem('design', 'sandbox'); } catch {}
+      // Sent here by the front page's random pick: show the plain address, so a reload picks again.
+      if (location.search === '?random') {
+        // A reload starts at the top; Back after an in-page link still scrolls.
+        history.scrollRestoration = 'manual';
+        addEventListener('pageshow', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }); });
+        addEventListener('pagehide', function () { history.scrollRestoration = 'manual'; });
+        history.replaceState(null, '', '/' + location.hash);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dam Nhat Thong, fullstack developer</title>
+    <meta name="description" content="Fullstack developer in Ho Chi Minh City. Projects, open source pull requests and a sandbox over my public repositories." />
+    <meta name="theme-color" content="#121926" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thongdn34.github.io/sandbox/" />
+    <meta property="og:title" content="Dam Nhat Thong, fullstack developer" />
+    <meta property="og:description" content="Fullstack developer in Ho Chi Minh City. Projects, open source pull requests and a sandbox over my public repositories." />
+    <meta property="og:image" content="https://thongdn34.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://thongdn34.github.io/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%233346d8'/%3E%3Ccircle cx='8' cy='8' r='3.5' fill='%23ff9d4d'/%3E%3C/svg%3E" />
+    <script>
+      // Applied before first paint so a saved light theme does not flash dark.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" id="brand" href="#main"></a>
+        <nav aria-label="Sections">
+          <a href="#figure">Sandbox</a>
+          <a href="#work">Projects</a>
+          <a href="#open-source">Open source</a>
+          <a href="#stack">Stack</a>
+          <a href="#activity">Activity</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button type="button" id="theme">Light theme</button>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <section class="intro essay" aria-labelledby="name">
+        <div class="who">
+          <img id="avatar" src="/avatar.jpg" alt="Portrait of Dam Nhat Thong" width="112" height="112" />
+          <div>
+            <h1 id="name">Dam Nhat Thong</h1>
+            <p id="intro" class="standfirst"></p>
+          </div>
+        </div>
+        <aside class="margin">
+          <p><span class="key">Orange</span> marks what you can change. Drag an orange number in the code, or move a slider, and the figure is computed again.</p>
+          <p><a data-link="github">My GitHub profile</a></p>
+        </aside>
+      </section>
+
+      <section id="figure" aria-labelledby="figure-title">
+        <h2 id="figure-title">My <span data-count="repos"></span> public repositories, placed by a few lines of code</h2>
+
+        <figure class="sandbox">
+          <div class="bench">
+            <div class="board">
+              <div class="toolbar">
+                <div id="modes" class="segmented" role="radiogroup" aria-label="Layout"></div>
+                <button type="button" id="reset" class="hand">Reset</button>
+              </div>
+
+              <div id="stage" class="stage">
+                <div id="canvas" class="canvas" data-scene tabindex="0" role="group" aria-label="3D figure of public repositories. Arrow keys turn it. Choose a repository below, or read the figure as a table."></div>
+                <p id="plotted" class="plotted" hidden><span id="plotted-text"></span> <button type="button" id="unplot" class="hand">Clear</button></p>
+                <p id="empty" class="empty" hidden>No repository matches. Widen the years or turn a language back on.</p>
+                <p class="turn" aria-hidden="true">Drag to turn. Click a mark.</p>
+                <div id="fallback" class="fallback" data-fallback hidden tabindex="0" role="region" aria-label="Figure 1 as a table">
+                  <p id="fallback-count"></p>
+                  <table>
+                    <thead><tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col">Created</th><th scope="col">Last push</th></tr></thead>
+                    <tbody id="fallback-rows"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="readout">
+                <label for="picker" class="sr">Repository</label>
+                <select id="picker"></select>
+                <p id="facts"></p>
+              </div>
+
+              <div class="controls">
+                <fieldset>
+                  <legend>Layout values</legend>
+                  <div id="params"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Languages</legend>
+                  <div id="langs" class="langs"></div>
+                </fieldset>
+                <fieldset>
+                  <legend>Years</legend>
+                  <div id="years" class="years"></div>
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="code">
+              <h3>The code drawing this figure</h3>
+              <p class="code-note">The functions are printed from the file that runs. Boxed values are their results for <b id="worked"></b>.</p>
+              <div class="listing">
+                <pre><code id="code-values"></code></pre>
+                <pre><code id="code-layout"></code></pre>
+                <pre><code id="code-select"></code></pre>
+                <details>
+                  <summary>Also running: <code>run</code> and constants</summary>
+                  <pre><code id="code-rest"></code></pre>
+                </details>
+              </div>
+            </div>
+          </div>
+
+          <figcaption>
+            <p><b>Figure 1.</b> <span id="reads"></span></p>
+            <button type="button" id="as-table" aria-expanded="false" aria-controls="fallback">Read as a table</button>
+          </figcaption>
+        </figure>
+
+        <div class="essay">
+          <div>
+            <h3>Three things to try</h3>
+            <p>The sunflower is the arrangement of seeds in a flower head: each repository turns a fixed angle from the one before and sits a little further out. At <button type="button" class="try" data-try="90">90 degrees</button> they fall into four spokes, and at <button type="button" class="try" data-try="180">180 degrees</button> into a single line. <button type="button" class="try" data-try="137.5">137.5 degrees</button>, the golden angle, spreads them without spokes.</p>
+            <p>Switch to the <button type="button" class="try" data-try="spiral">calendar spiral</button> to see when they were made. Crowded turns are busy years.<span id="count-empty"></span></p>
+            <p>Then <button type="button" class="try" data-try="stacks">stack them by year</button>. <span id="count-shift"></span></p>
+          </div>
+          <aside class="margin">
+            <p>All values come from the public GitHub profile, read on <span id="data-date"></span>.</p>
+            <p>Peg height is 0.15 + log10(1 + days) / 2, where days runs from creation to last push. A logarithm keeps a repository pushed to years later from towering over a one-day one.</p>
+          </aside>
+        </div>
+      </section>
+
+      <span id="work"></span>
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Four projects</h2>
+        <div id="project-list"></div>
+      </section>
+
+      <section id="open-source" class="essay" aria-labelledby="os-title">
+        <div>
+          <h2 id="os-title">Pull requests to other people’s projects</h2>
+          <ul id="pr-list" class="prs"></ul>
+        </div>
+        <aside class="margin below-title">
+          <p id="pr-summary"></p>
+          <p>Star counts describe the repositories that received the change, as of the data date.</p>
+        </aside>
+      </section>
+
+      <section id="stack" class="essay" aria-labelledby="stack-title">
+        <div>
+          <h2 id="stack-title">Where each tool was used</h2>
+          <table id="stack-table" class="matrix">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <aside class="margin below-title">
+          <p>Choose a tool to read where it was used.</p>
+          <p id="stack-answer" class="answer" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section id="activity" aria-labelledby="activity-title">
+        <div class="essay">
+          <div>
+            <h2 id="activity-title">The past year of contributions</h2>
+            <p id="activity-summary"></p>
+          </div>
+        </div>
+        <figure class="chart">
+          <div class="chart-head">
+            <fieldset class="segmented">
+              <legend>One bar per</legend>
+              <label><input type="radio" name="bin" value="day" /><span>day</span></label>
+              <label><input type="radio" name="bin" value="week" checked /><span>week</span></label>
+              <label><input type="radio" name="bin" value="month" /><span>month</span></label>
+            </fieldset>
+            <p id="bar-readout" aria-live="polite"></p>
+          </div>
+          <div class="plot">
+            <div class="axis" aria-hidden="true"><span id="bar-max"></span><span id="bar-half"></span><span>0</span></div>
+            <div id="bars" class="bars" tabindex="0" role="group" aria-label="Bar chart of contributions over the past year. Arrow keys read each bar; monthly totals follow in a table."></div>
+            <div id="bar-months" class="months" aria-hidden="true"></div>
+          </div>
+          <figcaption>
+            <p><b>Figure 2.</b> Contributions as GitHub counts them on the profile. The first and last months are partial.</p>
+          </figcaption>
+          <details>
+            <summary>Monthly totals as a table</summary>
+            <table class="totals"><tbody id="month-rows"></tbody></table>
+          </details>
+        </figure>
+      </section>
+
+      <section id="repositories" aria-labelledby="query-title">
+        <div class="essay">
+          <div>
+            <h2 id="query-title">Ask the repository list a question</h2>
+            <p>The same <span data-count="repos"></span> repositories as a table you can query. Combine terms, and put a minus in front of one to exclude it.</p>
+          </div>
+          <aside class="margin below-title">
+            <p><code>lang:ts</code> main language<br /><code>year:2026</code> year created<br /><code>year:2018..2019</code> a range<br /><code>pushed:2026</code> year of last push<br />a plain word searches names and descriptions</p>
+          </aside>
+        </div>
+        <form id="query-form" class="query" role="search">
+          <label for="query">Query</label>
+          <input id="query" type="text" value="lang:ts year:2026" spellcheck="false" autocomplete="off" autocapitalize="off" />
+          <div class="examples">
+            <span>Try</span>
+            <button type="button" class="try" data-query="lang:js year:2018..2019">lang:js year:2018..2019</button>
+            <button type="button" class="try" data-query="lang:vue">lang:vue</button>
+            <button type="button" class="try" data-query="pushed:2026 -lang:ts">pushed:2026 -lang:ts</button>
+            <button type="button" class="try" data-query="tripset">tripset</button>
+          </div>
+        </form>
+        <p id="read-as" class="read-as" aria-live="polite"></p>
+        <div class="results-head">
+          <p id="count" aria-live="polite"></p>
+          <button type="button" id="plot" class="hand">Mark these in Figure 1</button>
+        </div>
+        <table class="results">
+          <thead id="result-head"></thead>
+          <tbody id="result-rows"></tbody>
+        </table>
+        <button type="button" id="more" class="hand"></button>
+      </section>
+
+      <section id="contact" class="essay" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Contact</h2>
+          <p id="contact-line" class="standfirst"></p>
+          <p class="links"><a data-link="github">github.com/thongdn34</a></p>
+        </div>
+        <aside class="margin below-title">
+          <p>Set in IBM Plex. Figure 1 is drawn with Three.js. <a data-link="source">The site’s repository</a>.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p class="designs">Five designs, picked at random:
+        <a href="/?design=garden">Garden</a>
+        <a href="/swiss/">Swiss</a>
+        <a href="/sandbox/" aria-current="page">Sandbox</a>
+        <a href="/bento/">Bento</a>
+        <a href="/spatial/">Spatial</a>
+      </p>
+    </footer>
+
+    <noscript><p style="padding: 1rem">This page draws its content with JavaScript. The code and projects are at <a href="https://github.com/thongdn34">github.com/thongdn34</a>.</p></noscript>
+    <script type="module" src="/src/sandbox/main.ts"></script>
+  </body>
+</html>

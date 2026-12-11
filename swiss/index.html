@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try { localStorage.setItem('design', 'swiss'); } catch {}
+      // Sent here by the front page's random pick: show the plain address, so a reload picks again.
+      if (location.search === '?random') {
+        // A reload starts at the top; Back after an in-page link still scrolls.
+        history.scrollRestoration = 'manual';
+        addEventListener('pageshow', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }); });
+        addEventListener('pagehide', function () { history.scrollRestoration = 'manual'; });
+        history.replaceState(null, '', '/' + location.hash);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dam Nhat Thong, fullstack developer</title>
+    <meta name="description" content="Fullstack developer in Ho Chi Minh City. I build web apps end to end with TypeScript, React, Vue and Node.js." />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thongdn34.github.io/swiss/" />
+    <meta property="og:title" content="Dam Nhat Thong, fullstack developer" />
+    <meta property="og:description" content="Fullstack developer in Ho Chi Minh City. I build web apps end to end with TypeScript, React, Vue and Node.js." />
+    <meta property="og:image" content="https://thongdn34.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://thongdn34.github.io/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e0231a'/%3E%3C/svg%3E" />
+    <script>
+      // Applied before first paint so a saved light theme does not flash dark.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top grid">
+      <a class="top-handle" href="https://github.com/thongdn34">thongdn34</a>
+      <nav class="top-nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#open-source">Open source</a>
+        <a href="#stack">Stack</a>
+        <a href="#activity">Activity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" id="theme">Light</button>
+    </header>
+
+    <main id="main">
+      <section class="hero grid" aria-labelledby="name">
+        <h1 id="name"><span>Dam</span> <span>Nhat</span> <span>Thong</span></h1>
+        <img class="hero-photo" src="/avatar.jpg" width="240" height="240" alt="Portrait of Dam Nhat Thong" />
+        <p class="hero-intro" id="intro"></p>
+        <ul class="hero-links">
+          <li><a href="https://github.com/thongdn34">GitHub profile</a></li>
+          <li><a href="#work">Selected work</a></li>
+        </ul>
+      </section>
+
+      <section id="history" class="section grid" aria-labelledby="history-title">
+        <div class="head">
+          <h2 id="history-title">Repository history</h2>
+          <p class="note" id="history-count"></p>
+          <p class="note" id="key-featured">Red marks are the projects under <a href="#work">Work</a>.</p>
+          <p class="note" id="key-tool" hidden></p>
+        </div>
+
+        <figure class="body plate">
+          <div class="plate-bar">
+            <div class="views" role="group" aria-label="View of the figure">
+              <button type="button" data-view="axo" aria-pressed="true">Axonometric</button>
+              <button type="button" data-view="plan" aria-pressed="false">Plan</button>
+            </div>
+            <button type="button" id="table-toggle" aria-expanded="false" aria-controls="table">Read as a table</button>
+          </div>
+
+          <div class="stage-wrap" id="stage-wrap">
+            <div class="stage" id="stage" data-scene tabindex="0" role="group" aria-label="Figure 1, public repositories plotted by date and language. Use the left and right arrow keys to turn it, or read it as a table."></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+
+          <figcaption class="note">
+            <span class="fig">Fig. 1</span>
+            <span id="caption">Each block is one public repository, running from the day it was created to its last push; anything shorter than about seven weeks is drawn that long. Where blocks of one language would collide they are stacked, and Plan unfolds the stacks into rows. Drag the axonometric view sideways to turn it, and <span id="pick-verb">point at</span> a block to read it.</span>
+          </figcaption>
+
+          <div id="table" class="table-wrap" data-fallback hidden></div>
+        </figure>
+      </section>
+
+      <section id="work" class="section grid" aria-labelledby="work-title">
+        <div class="head">
+          <h2 id="work-title">Work</h2>
+          <p class="note">Four selected projects, with their code on GitHub.</p>
+        </div>
+        <div class="body" id="projects"></div>
+      </section>
+
+      <section id="open-source" class="section grid" aria-labelledby="oss-title">
+        <div class="head">
+          <h2 id="oss-title">Open source</h2>
+          <p class="note" id="oss-count"></p>
+        </div>
+        <ul class="body prs" id="prs"></ul>
+      </section>
+
+      <section id="stack" class="section grid" aria-labelledby="stack-title">
+        <div class="head">
+          <h2 id="stack-title">Stack</h2>
+          <p class="note">Which project uses what. Pick a tool to mark it across the page.</p>
+          <p class="note stack-status" id="stack-status" role="status"></p>
+        </div>
+        <div class="body">
+          <table class="matrix" id="matrix"></table>
+        </div>
+      </section>
+
+      <section id="activity" class="section grid" aria-labelledby="activity-title">
+        <div class="head">
+          <h2 id="activity-title">Contributions</h2>
+          <p class="total" id="total"></p>
+          <p class="note" id="total-note"></p>
+        </div>
+        <figure class="body">
+          <div class="days" id="days"></div>
+          <p class="readout" id="readout"></p>
+          <ol class="months" id="months" aria-label="Contributions by month"></ol>
+          <figcaption class="note">
+            <span class="fig">Fig. 2</span>
+            <span>One column is a week, Sunday at the top. The area of each square follows that day's contributions, and the red square is the busiest day. Monthly totals are underneath.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="contact" class="section grid" aria-labelledby="contact-title">
+        <div class="head">
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <div class="body contact">
+          <p class="contact-line" id="contact-line"></p>
+          <p><a class="contact-link" href="https://github.com/thongdn34">github.com/thongdn34</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot grid">
+      <p class="foot-date" id="updated"></p>
+      <p class="foot-colophon">Set in Schibsted Grotesk and Newsreader on a twelve-column grid. <button type="button" id="grid-toggle" aria-pressed="false">Show the grid</button></p>
+      <p class="foot-source"><a id="source" href="https://github.com/thongdn34/thongdn34.github.io">Source on GitHub</a></p>
+      <p class="designs">Five designs, picked at random:
+        <a href="/?design=garden">Garden</a>
+        <a href="/swiss/" aria-current="page">Swiss</a>
+        <a href="/sandbox/">Sandbox</a>
+        <a href="/bento/">Bento</a>
+        <a href="/spatial/">Spatial</a>
+      </p>
+    </footer>
+
+    <div class="overlay grid" aria-hidden="true"></div>
+
+    <noscript><p style="padding: 1rem">This design draws its content with JavaScript. The code and projects are at <a href="https://github.com/thongdn34">github.com/thongdn34</a>, and <a href="/?design=garden">the Garden design</a> reads without it.</p></noscript>
+    <script type="module" src="/src/swiss/main.ts"></script>
+  </body>
+</html>

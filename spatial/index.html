@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try { localStorage.setItem('design', 'spatial'); } catch {}
+      // Sent here by the front page's random pick: show the plain address, so a reload picks again.
+      if (location.search === '?random') {
+        // A reload starts at the top; Back after an in-page link still scrolls.
+        history.scrollRestoration = 'manual';
+        addEventListener('pageshow', function () { setTimeout(function () { history.scrollRestoration = 'auto'; }); });
+        addEventListener('pagehide', function () { history.scrollRestoration = 'manual'; });
+        history.replaceState(null, '', '/' + location.hash);
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dam Nhat Thong, fullstack developer</title>
+    <meta name="description" content="Fullstack developer in Ho Chi Minh City. Selected work, open source pull requests and my public repositories as objects you can pick up." />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thongdn34.github.io/spatial/" />
+    <meta property="og:title" content="Dam Nhat Thong, fullstack developer" />
+    <meta property="og:description" content="Fullstack developer in Ho Chi Minh City. Selected work, open source pull requests and my public repositories as objects you can pick up." />
+    <meta property="og:image" content="https://thongdn34.github.io/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://thongdn34.github.io/" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='19' r='10' fill='%233b8fe0'/%3E%3Ccircle cx='23' cy='10' r='7' fill='%23d29a2e'/%3E%3C/svg%3E" />
+    <script>
+      // Set the saved theme before anything is painted.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#work">Skip to selected work</a>
+
+    <header class="top">
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#open-source">Open source</a>
+        <a href="#activity">Activity</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button type="button" id="theme" aria-label="Light theme" aria-pressed="false"><span class="knob"></span></button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <div class="intro">
+          <h1 id="name"></h1>
+          <div class="who" id="who">
+            <p id="intro"></p>
+          </div>
+          <p class="reach"><a class="button solid" id="github">GitHub profile</a></p>
+        </div>
+
+        <div class="studio">
+          <div class="stage" data-scene>
+            <div class="pins" id="pins"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+
+          <aside class="plane detail" id="detail" aria-labelledby="detail-name" hidden>
+            <div class="slab"></div>
+            <div class="face">
+              <button type="button" class="close" id="close" aria-label="Put it back"></button>
+              <p class="kind" id="detail-kind"></p>
+              <h2 id="detail-name"></h2>
+              <p id="detail-text"></p>
+              <dl>
+                <div><dt>Created</dt><dd id="detail-created"></dd></div>
+                <div><dt>Last push</dt><dd id="detail-pushed"></dd></div>
+                <div><dt>In between</dt><dd id="detail-days"></dd></div>
+              </dl>
+              <a class="button solid" id="detail-link">Open on GitHub</a>
+            </div>
+          </aside>
+
+          <section class="index" id="repositories" data-fallback aria-labelledby="index-title" tabindex="-1" hidden>
+            <header>
+              <h2 id="index-title">Public repositories</h2>
+              <p id="index-note"></p>
+            </header>
+            <div class="scroll" tabindex="0" role="region" aria-label="Repository table">
+              <table>
+                <thead>
+                  <tr><th scope="col">Repository</th><th scope="col">Language</th><th scope="col">Created</th><th scope="col">Days to last push</th></tr>
+                </thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="dock" id="dock">
+          <p class="key" id="key"></p>
+          <p class="sr" aria-live="polite" id="status"></p>
+          <div class="controls">
+            <div class="segmented" role="group" aria-label="Arrange the repositories">
+              <span class="thumb" aria-hidden="true"></span>
+              <button type="button" data-view="scattered" aria-pressed="true">Scattered</button>
+              <button type="button" data-view="language" aria-pressed="false">By language</button>
+              <button type="button" data-view="year" aria-pressed="false">By year</button>
+            </div>
+            <div class="filters" id="filters" role="group" aria-label="Show one language"></div>
+            <button type="button" class="quiet" id="as-list" aria-controls="repositories" aria-expanded="false">Show as list</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="plane work" aria-labelledby="work-title">
+        <div class="slab"></div>
+        <div class="face">
+          <h2 id="work-title">Selected work</h2>
+          <div id="projects"></div>
+        </div>
+      </section>
+
+      <div class="pair">
+        <section id="open-source" class="plane oss" aria-labelledby="oss-title">
+          <div class="slab"></div>
+          <div class="face">
+            <h2 id="oss-title">Open source</h2>
+            <p class="hint">Pull requests to other people's projects.</p>
+            <ul id="pulls"></ul>
+          </div>
+        </section>
+
+        <section id="stack" class="plane stack" aria-labelledby="stack-title">
+          <div class="slab"></div>
+          <div class="face">
+            <h2 id="stack-title">Stack</h2>
+            <p class="hint">Pick a tool to see where I used it.</p>
+            <div id="tools" role="group" aria-label="Tools"></div>
+            <p id="used" aria-live="polite"></p>
+          </div>
+        </section>
+      </div>
+
+      <section id="activity" class="plane activity" aria-labelledby="activity-title">
+        <div class="slab"></div>
+        <div class="face">
+          <h2 id="activity-title">The past year</h2>
+          <p class="hint" id="total"></p>
+          <div class="calendar" id="calendar" tabindex="0" role="region" aria-label="Contributions by day">
+            <div class="months" id="months" aria-hidden="true"></div>
+            <div class="days" id="days" aria-hidden="true"></div>
+          </div>
+          <p class="readout" id="readout"></p>
+          <details>
+            <summary>Monthly totals</summary>
+            <ul id="month-totals"></ul>
+          </details>
+        </div>
+      </section>
+
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title" class="sr">Contact</h2>
+        <p id="contact-text"></p>
+        <a class="button solid" id="contact-github">Open my GitHub</a>
+      </section>
+    </main>
+
+    <footer>
+      <p id="updated"></p>
+      <a id="source">Source of this site</a>
+      <p class="designs">Five designs, picked at random:
+        <a href="/?design=garden">Garden</a>
+        <a href="/swiss/">Swiss</a>
+        <a href="/sandbox/">Sandbox</a>
+        <a href="/bento/">Bento</a>
+        <a href="/spatial/" aria-current="page">Spatial</a>
+      </p>
+    </footer>
+
+    <noscript><p style="padding: 1rem">This design draws its content with JavaScript. The code and projects are at <a href="https://github.com/thongdn34">github.com/thongdn34</a>, and <a href="/?design=garden">the Garden design</a> reads without it.</p></noscript>
+    <script type="module" src="/src/spatial/main.ts"></script>
+  </body>
+</html>

@@ -99,7 +99,10 @@ if (data.pullRequests.length) {
   grid.addEventListener('pointerleave', () => (tip.hidden = true));
 
   // Show the most recent weeks first on narrow screens.
-  $('#heat-scroll').scrollLeft = $('#heat-scroll').scrollWidth;
+  const toLatest = () => ($('#heat-scroll').scrollLeft = $('#heat-scroll').scrollWidth);
+  toLatest();
+  // Safari may not have applied the stylesheet yet.
+  addEventListener('load', toLatest, { once: true });
 }
 
 // Stack: pick a tool to see where it was used
