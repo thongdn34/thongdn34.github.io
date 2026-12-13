@@ -86,7 +86,12 @@ export function setSpan(span: [number, number] | null) {
 /* ---------- Lens: one language or one tool, applied to the whole page ---------- */
 
 /** Repositories named in a stack note, for tools the featured projects do not cover. */
-const noteRepos: Record<string, string[]> = { vue: ['user-management'], prisma: ['my-restaurant-app'] };
+const noteRepos: Record<string, string[]> = {
+  vue: ['user-management'],
+  nestjs: ['keyloop-coding-challenge'],
+  node: ['keyloop-coding-challenge'],
+  prisma: ['my-restaurant-app'],
+};
 
 export const repoName = (url: string) => url.split('/').pop()!;
 

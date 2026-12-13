@@ -108,6 +108,8 @@ if (data.pullRequests.length) {
 // Stack: pick a tool to see where it was used
 {
   const notes: Record<string, string> = {
+    nestjs: 'keyloop-coding-challenge, a service booking app with a NestJS REST API.',
+    node: 'keyloop-coding-challenge, a service booking app whose API runs on Node.js.',
     vue: 'user-management, a Vue 3 and Pinia dashboard, and the Vue skills merged into vudovn/ag-kit.',
     prisma: 'my-restaurant-app, built with Next.js, Prisma and tRPC.',
   };
