@@ -1196,9 +1196,19 @@ footer {
   }
 }
 
-@media (max-width: 359px) {
+/* With the Blog link the row is full: keep it to one line on phones. */
+@media (max-width: 430px) {
   .top nav a[href='#activity'] {
     display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .top nav {
+    column-gap: 0.5rem;
+  }
+  .top nav a {
+    font-size: 0.75rem;
   }
 }
 

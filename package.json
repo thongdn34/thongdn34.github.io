@@ -24,6 +24,9 @@
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.2",
+    "shiki": "^4.6.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2"
   }
