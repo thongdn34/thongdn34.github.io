@@ -5,7 +5,6 @@ lang: en
 description: I'm a fullstack developer in Ho Chi Minh City, and this is my blog.
 tags: [intro]
 translation: xin-chao
-draft: true
 ---
 
 I'm Thong, a fullstack developer in Ho Chi Minh City. I build web apps end to end with TypeScript, React, Vue and Node.js.
