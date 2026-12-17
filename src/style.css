@@ -285,9 +285,18 @@ a { color: var(--fern); text-underline-offset: 3px; }
   .bar > .button { margin-left: auto; }
   .bar ul { order: 3; width: 100%; margin: 0; justify-content: space-between; }
   .bar li a { padding: 0.35rem 0.5rem; font-size: 0.85rem; }
+  .bar li a { white-space: nowrap; }
   html { scroll-padding-top: 120px; }
   .plant .tile-head { flex-direction: column; }
   .plant-stage { min-height: 420px; }
+}
+
+@media (max-width: 400px) {
+  .bar li a { padding-inline: 0.25rem; }
+}
+
+@media (max-width: 340px) {
+  .bar li a { font-size: 0.78rem; padding-inline: 0.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
