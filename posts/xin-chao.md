@@ -5,7 +5,6 @@ lang: vi
 description: Tôi là Thong, lập trình viên fullstack ở Thành phố Hồ Chí Minh, và đây là blog của tôi.
 tags: [giới thiệu]
 translation: hello
-draft: true
 ---
 
 Tôi là Thong, lập trình viên fullstack ở Thành phố Hồ Chí Minh. Tôi xây dựng ứng dụng web từ đầu đến cuối với TypeScript, React, Vue và Node.js.
