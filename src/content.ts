@@ -30,6 +30,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "subframe",
+    title: "Subframe",
+    description:
+      "A local video player with subtitle search and offline playback.",
+    tags: ["Python", "Flask", "JavaScript"],
+    stack: ["python"],
+    group: "other",
+    repo: "https://github.com/thongdn34/SubtitleDownloader",
+  },
+  {
     id: 'musiverion',
     title: 'Musiverion',
     description: 'A desktop app that gives musicians version history and project-file locks on Git LFS, with audio comparison in its command-line tool. Still in development.',
